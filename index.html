@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mover</title>
+<style>
+:root{
+  --bg:#0a0d10; --card:#131a20; --card2:#18222b; --line:#223039;
+  --txt:#e9f2ea; --dim:#7d8d84; --acc:#9fe8b4; --acc-dk:#1d3a28; --warn:#e8c09f;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+  overflow:hidden;user-select:none;-webkit-user-select:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 20px 28px}
+[hidden]{display:none!important}
+h1.brand{font-size:15px;letter-spacing:.34em;font-weight:800;color:var(--acc);text-transform:uppercase}
+.weeklabel{font-size:13px;color:var(--dim);margin-top:4px}
+
+/* ---------- week view ---------- */
+#tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 18px}
+.tile{aspect-ratio:1;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--dim);position:relative;border:1px solid transparent}
+.tile .t{font-weight:700}
+.tile.today{background:var(--card2);border-color:var(--acc);color:var(--txt)}
+.tile.today .t{color:var(--acc)}
+.tile .dot{width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:0}
+.tile.has .dot{opacity:1}
+.tile .chk{position:absolute;top:5px;right:7px;font-size:11px;color:var(--acc)}
+#todayCard{flex:1;background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;min-height:0}
+#todayCard .date{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+#todayCard h2{font-size:28px;line-height:1.15;margin:8px 0 4px}
+#todayCard .meta{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:10px}
+#todayCard p.desc{font-size:14px;color:var(--dim);line-height:1.5;flex:1}
+#todayCard .moves{font-size:13px;color:var(--txt);opacity:.85;margin-top:14px;line-height:1.6}
+.bigbtn{border:none;border-radius:16px;padding:18px;font-size:16px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;width:100%;margin-top:16px}
+.bigbtn.go{background:var(--acc);color:#08110b}
+.bigbtn.go:active{transform:scale(.98)}
+.offlineBar{background:#33251a;color:var(--warn);font-size:12px;border-radius:10px;padding:8px 12px;margin-bottom:12px;display:none}
+
+/* ---------- session ---------- */
+#topbar{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+#topbar .exit{font-size:22px;color:var(--dim);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card)}
+#topbar .name{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+#topbar .clock{font-size:13px;color:var(--dim);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#videoWrap{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;margin:14px 0;flex-shrink:0}
+#videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#unmuteHint{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:6px 10px;border-radius:8px;pointer-events:none;transition:opacity .4s}
+#exName{font-size:30px;font-weight:800;line-height:1.1}
+#exSub{font-size:14px;color:var(--acc);font-weight:600;margin:4px 0 12px}
+#cues{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:auto}
+#cues li{font-size:15px;color:var(--txt);padding:10px 14px;background:var(--card);border-radius:12px;line-height:1.35}
+#cues li::before{content:"—";color:var(--acc);margin-right:9px}
+#timerZone{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.ring{width:170px;height:170px;transform:rotate(-90deg)}
+.ring .bgc{fill:none;stroke:var(--line);stroke-width:8}
+.ring .fgc{fill:none;stroke:var(--acc);stroke-width:8;stroke-linecap:round}
+#phaseLabel{position:absolute;top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);font-weight:800}
+#phaseTime{position:absolute;top:44px;font-size:52px;font-weight:800;font-variant-numeric:tabular-nums}
+#phaseReps{position:absolute;top:104px;font-size:13px;color:var(--dim)}
+#upNext{font-size:13px;color:var(--dim);text-align:center;margin:14px 0 10px;min-height:18px}
+#upNext b{color:var(--txt);font-weight:700}
+#swipeHint{position:absolute;right:6px;bottom:2px;font-size:11px;color:var(--dim);opacity:.6}
+#awake{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none}
+.endBolt{width:74px;height:74px;margin:30px auto 0;background:var(--acc);-webkit-mask:radial-gradient(120% 120% at 50% 50%,#000 60%,transparent 61%);border-radius:20px;opacity:.25}
+#endCard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--card);border-radius:20px;padding:28px}
+#endCard h2{font-size:30px;margin-bottom:8px}
+#endCard .sub{color:var(--dim);font-size:15px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="weekView" class="view">
+  <h1 class="brand">Mover</h1>
+  <div class="weeklabel" id="weekLabel">Loading plan…</div>
+  <div class="offlineBar" id="offlineBar">Offline — showing last saved plan</div>
+  <div id="tiles"></div>
+  <div id="todayCard">
+    <div class="date" id="todayDate"></div>
+    <h2 id="todayName"></h2>
+    <div class="meta" id="todayMeta"></div>
+    <p class="desc" id="todayDesc"></p>
+    <div class="moves" id="todayMoves"></div>
+    <button class="bigbtn go" id="startBtn" hidden>Let’s move</button>
+  </div>
+</div>
+
+<div id="sessionView" class="view" hidden>
+  <div id="topbar">
+    <button class="exit" id="exitBtn">✕</button>
+    <div class="name" id="topName"></div>
+    <div class="clock" id="sessionClock">0:00</div>
+  </div>
+  <div id="videoWrap">
+    <iframe id="yt" allow="autoplay; encrypted-media" allowfullscreen src="about:blank"></iframe>
+    <div id="unmuteHint">Tap video for sound</div>
+  </div>
+  <div id="exName"></div>
+  <div id="exSub"></div>
+  <ul id="cues"></ul>
+  <div id="timerZone">
+    <svg class="ring" viewBox="0 0 100 100">
+      <circle class="bgc" cx="50" cy="50" r="44"></circle>
+      <circle class="fgc" id="ringFg" cx="50" cy="50" r="44"></circle>
+    </svg>
+    <div id="phaseLabel">Ready</div>
+    <div id="phaseTime">—:—</div>
+    <div id="phaseReps"></div>
+  </div>
+  <div id="upNext"></div>
+  <button class="bigbtn go" id="mainBtn">Get ready</button>
+  <div id="swipeHint">swipe ◄</div>
+</div>
+
+<div id="endView" class="view" hidden>
+  <h1 class="brand" style="align-self:center">Mover</h1>
+  <div id="endCard">
+    <h2>That’s it. ✦</h2>
+    <div class="sub" id="endSub"></div>
+    <button class="bigbtn go" id="doneBtn" style="max-width:260px">Done</button>
+  </div>
+</div>
+
+<video id="awake" loop muted playsinline preload="auto"
+  src="data:video/mp4;base64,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EARgjBwhEARgjBwAAAAFQZvAM9QhEARgjBwAAAAFQZvgM9QhEARgjBwhEARgjBwAAAAFQZoAM9QhEARgjBwhEARgjBwAAAAFQZogM9QhEARgjBwhEARgjBwAAAAFQZpAM9QhEARgjBwAAAAFQZpgM9QhEARgjBwhEARgjBwAAAAFQZqAM9QhEARgjBwhEARgjBwAAAAFQZqgM9QhEARgjBwAAAAFQZrAM9QhEARgjBwhEARgjBwAAAAFQZrgM9QhEARgjBwhEARgjBwAAAAFQZsAM9QhEARgjBwhEARgjBwAAAAFQZsgM9QhEARgjBwAAAAFQZtAM9QhEARgjBwhEARgjBwAAAAFQZtgM9QhEARgjBwhEARgjBwAAAAFQZuAM9QhEARgjBwAAAAFQZugM9QhEARgjBwhEARgjBwAAAAFQZvAM9QhEARgjBwhEARgjBwAAAAFQZvgM9QhEARgjBwhEARgjBwAAAAFQZoAM9QhEARgjBwAAAAFQZogM9QhEARgjBwhEARgjBwAAAAFQZpAM9QhEARgjBwhEARgjBwAAAAFQZpgM9QhEARgjBwhEARgjBwAAAAFQZqAM9QhEARgjBwAAAAFQZqgM9QhEARgjBwhEARgjBwAAAAFQZrAM9QhEARgjBwhEARgjBwAAAAFQZrgM9QhEARgjBwAAAAFQZsAM9QhEARgjBwhEARgjBwAAAAFQZsgM9QhEARgjBwhEARgjBwAAAAFQZtAM9QhEARgjBwhEARgjBwAAAAFQZtgM9QhEARgjBwAAAAFQZuAM9QhEARgjBwhEARgjBwAAAAFQZugM9QhEARgjBwhEARgjBwAAAAFQZvAM9QhEARgjBwAAAAFQZvgL9QhEARgjBwhEARgjBwAAAAFQZoAL9QhEARgjBwhEARgjBwAAAAFQZogK9QhEARgjBw="></video>
+
+<script>
+"use strict";
+/* ================= data ================= */
+const $ = s => document.querySelector(s);
+const DAYNAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+let plan = null, offline = false;
+let exercises = [], idx = -1, set = 1, phase = "idle"; // idle|ready|work|rest
+let phaseLeft = 0, phaseTotal = 1, phaseEndsAt = 0, tick = null;
+let sessionStart = 0, sessionSecs = 0, awakeOn = false, audioCtx = null;
+const CIRC = 2 * Math.PI * 44;
+
+function fmt(s){ s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function todayKey(){ const d = new Date(); return d.toISOString().slice(0,10); }
+function doneMap(){ try { return JSON.parse(localStorage.getItem("mover.done")||"{}"); } catch(e){ return {}; } }
+function workoutMinutes(w){
+  let t = 0; for (const e of (w.exercises||[])) t += (e.sets||1)*((e.workSeconds||45)+(e.restSeconds||0));
+  return Math.max(1, Math.round(t/60));
+}
+
+/* ================= plan loading ================= */
+async function loadPlan(){
+  offline = false;
+  try {
+    const r = await fetch("plan.json", {cache:"no-store"});
+    if (!r.ok) throw 0;
+    plan = await r.json();
+    localStorage.setItem("mover.plan", JSON.stringify({plan, at:Date.now()}));
+  } catch(e){
+    try {
+      const c = JSON.parse(localStorage.getItem("mover.plan"));
+      if (!c || !c.plan) throw 0;
+      plan = c.plan; offline = true;
+    } catch(e2){ plan = null; offline = false; }
+  }
+  $("#offlineBar").style.display = offline ? "block" : "none";
+  if (plan) $("#weekLabel").textContent = plan.label || "This week";
+  else { $("#weekLabel").textContent = "No plan available"; return; }
+  renderWeek();
+}
+
+/* ================= week view ================= */
+function renderWeek(){
+  if (!plan) return;
+  const tiles = $("#tiles"); tiles.innerHTML = "";
+  const now = new Date(), tIdx = now.getDay(), done = doneMap();
+  plan.days.forEach((d,i)=>{
+    const t = document.createElement("div");
+    t.className = "tile" + (i===tIdx?" today":"") + (d.workout?" has":"");
+    t.innerHTML = `<span class="t">${DAYNAMES[i]}</span><span class="dot"></span>` +
+      (done[todayKey()] && i===tIdx && d.workout && done[todayKey()]===d.workout.name ? `<span class="chk">✓</span>`:"");
+    tiles.appendChild(t);
+  });
+  const d = plan.days[tIdx], w = d && d.workout;
+  $("#todayDate").textContent = now.toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric"});
+  if (w){
+    $("#todayName").textContent = w.name;
+    $("#todayMeta").textContent = `${workoutMinutes(w)} min · ${w.focus||"Movement"}`;
+    $("#todayDesc").textContent = w.description||"";
+    $("#todayMoves").textContent = (w.exercises||[]).map(e=>`${e.name} ${e.variant?"("+e.variant+")":""} · ${e.sets||1}×`).join("\n").replace(/\n/g,"<br>");
+    $("#todayMoves").innerHTML = (w.exercises||[]).map(e=>`${e.name}${e.variant?" <span style='color:var(--dim)'>"+e.variant+"</span>":""} — ${e.sets||1}×`).join("<br>");
+    $("#startBtn").hidden = false;
+    $("#startBtn").textContent = done[todayKey()]===w.name ? "Again" : "Let’s move";
+  } else {
+    $("#todayName").textContent = "Rest day";
+    $("#todayMeta").textContent = "Nothing programmed";
+    $("#todayDesc").textContent = "Your plan is rewritten weekly — if you expected a workout here, give Jill a nudge.";
+    $("#todayMoves").innerHTML = "";
+    $("#startBtn").hidden = true;
+  }
+}
+
+/* ================= session ================= */
+function startSession(){
+  const w = plan.days[new Date().getDay()].workout;
+  if (!w) return;
+  exercises = w.exercises || [];
+  if (!exercises.length) return;
+  idx = -1; sessionStart = Date.now(); sessionSecs = 0;
+  show("sessionView");
+  $("#awake").play().catch(()=>{}); awakeOn = true;
+  nextExercise(true);
+}
+
+function show(id){
+  for (const v of ["weekView","sessionView","endView"]) $( "#"+v ).hidden = (v!==id);
+}
+
+function nextExercise(first){
+  idx++;
+  if (idx >= exercises.length){ finishSession(); return; }
+  set = 1;
+  const e = exercises[idx];
+  $("#topName").textContent = (e.variant ? e.variant+" · " : "") + e.name;
+  $("#exName").textContent = e.name;
+  $("#exSub").textContent = `${e.sets||1} set${(e.sets||1)>1?"s":""} · ${e.reps||"~"}`;
+  $("#cues").innerHTML = (e.cues||[]).map(c=>`<li>${c}</li>`).join("");
+  if (e.youtubeId) $("#yt").src = `https://www.youtube-nocookie.com/embed/${e.youtubeId}?autoplay=1&mute=1&rel=0&playsinline=1`;
+  else $("#yt").src = "about:blank";
+  $("#unmuteHint").style.opacity = 1;
+  setPhase("ready");
+  if (first) {} // ready
+}
+
+function setPhase(p){
+  phase = p;
+  const e = exercises[idx];
+  const btn = $("#mainBtn"), label = $("#phaseLabel"), time = $("#phaseTime"), reps = $("#phaseReps");
+  const ring = $("#ringFg");
+  ring.style.strokeDasharray = CIRC;
+  if (p === "ready"){
+    stopTick();
+    label.textContent = "Ready";
+    time.textContent = "—:—";
+    reps.textContent = "Watch the demo, then start";
+    ring.style.strokeDashoffset = CIRC;
+    btn.textContent = "Get ready";
+    upNextText();
+  } else if (p === "work"){
+    phaseTotal = e.workSeconds || 45; phaseLeft = phaseTotal;
+    label.textContent = `Set ${set}/${e.sets||1} · Work`;
+    reps.textContent = e.reps || "";
+    btn.textContent = "Skip →";
+    beepSeq([0,0.25], 880, 0.09);
+    startTick();
+  } else if (p === "rest"){
+    phaseTotal = e.restSeconds || 45; phaseLeft = phaseTotal;
+    label.textContent = "Rest";
+    reps.textContent = "Breathe. Shake it out.";
+    btn.textContent = "Skip →";
+    beepSeq([0], 520, 0.35);
+    startTick();
+    upNextText();
+  }
+}
+
+function upNextText(){
+  const e = exercises[idx];
+  let next;
+  if (set < (e.sets||1)) next = `Another set of <b>${e.name}</b>`;
+  else if (idx+1 < exercises.length) next = `Up next: <b>${exercises[idx+1].name}</b>`;
+  else next = `Final set — <b>${e.name}</b> wraps it up`;
+  $("#upNext").innerHTML = next;
+}
+
+function startTick(){
+  stopTick();
+  phaseEndsAt = performance.now() + phaseLeft*1000;
+  tick = setInterval(()=>{
+    phaseLeft = (phaseEndsAt - performance.now())/1000;
+    if (phaseLeft <= 0){ phaseLeft = 0; onPhaseEnd(); return; }
+    drawTimer();
+  }, 200);
+  drawTimer();
+}
+function stopTick(){ if (tick) clearInterval(tick); tick = null; }
+function drawTimer(){
+  const frac = phaseTotal ? phaseLeft/phaseTotal : 0;
+  $("#phaseTime").textContent = fmt(phaseLeft);
+  $("#ringFg").style.strokeDashoffset = CIRC*(1-frac);
+  $("#sessionClock").textContent = fmt((Date.now()-sessionStart)/1000);
+}
+
+function onPhaseEnd(){
+  stopTick();
+  const e = exercises[idx];
+  if (phase === "work"){ setPhase("rest"); }
+  else { // rest finished
+    if (set < (e.sets||1)) { set++; setPhase("work"); }
+    else nextExercise(false);
+  }
+}
+
+function advance(){
+  if (phase === "ready") setPhase("work");
+  else if (phase === "work") setPhase("rest");
+  else if (phase === "rest") onPhaseEnd();
+}
+
+function finishSession(){
+  stopTick();
+  if (awakeOn){ $("#awake").pause(); awakeOn = false; }
+  const mins = Math.max(1, Math.round((Date.now()-sessionStart)/60000));
+  const w = plan.days[new Date().getDay()].workout;
+  $("#endSub").innerHTML = `You moved <b style="color:var(--acc)">${exercises.length}</b> movement${exercises.length>1?"s":""} over <b style="color:var(--acc)">${mins} min</b>.<br>${w?w.name:""} — logged for the week.`;
+  show("endView");
+}
+
+/* ================= audio ================= */
+function beepSeq(offsets, freq, dur){
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t0 = audioCtx.currentTime;
+    for (const o of offsets){
+      const o_ = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o_.type = "sine"; o_.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0+o);
+      g.gain.exponentialRampToValueAtTime(0.4, t0+o+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+o+dur);
+      o_.connect(g).connect(audioCtx.destination);
+      o_.start(t0+o); o_.stop(t0+o+dur+0.05);
+    }
+  } catch(e){}
+}
+function fanfare(){ beepSeq([0,0.3,0.6], 660, 0.25); }
+
+/* ================= wiring ================= */
+$("#startBtn").addEventListener("click", startSession);
+$("#mainBtn").addEventListener("click", ()=>{
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  advance();
+});
+$("#exitBtn").addEventListener("click", ()=>{
+  if (phase !== "idle" && !confirm("Leave the workout?")) return;
+  stopTick(); phase = "idle";
+  if (awakeOn){ $("#awake").pause(); awakeOn = false; }
+  $("#yt").src = "about:blank";
+  show("weekView"); renderWeek();
+});
+$("#doneBtn").addEventListener("click", ()=>{
+  const w = plan.days[new Date().getDay()].workout;
+  if (w){ const d = doneMap(); d[todayKey()] = w.name; localStorage.setItem("mover.done", JSON.stringify(d)); }
+  show("weekView"); renderWeek();
+});
+// unmute on tap
+$("#videoWrap").addEventListener("click", (ev)=>{
+  const f = $("#yt");
+  if (!f.src || f.src === "about:blank") return;
+  f.contentWindow && f.contentWindow.postMessage(JSON.stringify({event:"listening", method:"unMute"}), "*");
+  $("#unmuteHint").style.opacity = 0;
+});
+// swipe left = advance
+let tx=0, ty=0;
+document.addEventListener("touchstart", e=>{ const t=e.touches[0]; tx=t.clientX; ty=t.clientY; }, {passive:true});
+document.addEventListener("touchend", e=>{
+  if (phase==="idle" || $("#sessionView").hidden) return;
+  const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+  if (dx < -40 && Math.abs(dy) < 90) advance();
+}, {passive:true});
+// session clock tick
+setInterval(()=>{ if (!$("#sessionView").hidden && phase!=="idle" && phase!=="ready") drawTimer();
+  else if (!$("#sessionView").hidden) $("#sessionClock").textContent = fmt((Date.now()-sessionStart)/1000); }, 1000);
+
+loadPlan();
+</script>
+</body>
+</html>

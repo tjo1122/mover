@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "week": "2026-12-06",
+  "label": "Week 1 · Ankles & Foundations",
+  "author": "Q (draft) — Jill takes ownership from here",
+  "days": [
+    {
+      "day": "Sun",
+      "workout": {
+        "name": "Daily Ankles",
+        "focus": "Ankles, Lower Body",
+        "description": "Strengthens the front of the shin, builds lower-leg strength that supports the knees, and loosens the knees up.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 2,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Knee Circles",
+            "variant": "Bodyweight",
+            "youtubeId": "4ALeVWa584E",
+            "sets": 2,
+            "reps": "5 each direction",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Soft bend in the knees, feet stay flat",
+              "Draw slow, full circles",
+              "No rushing — control the arc"
+            ]
+          },
+          {
+            "name": "Ankle Rotations",
+            "variant": "Seated",
+            "youtubeId": "n_MCNEwdT_k",
+            "sets": 2,
+            "reps": "6 each direction",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Seated, one foot lifted, toe pointed",
+              "Rotate the full range, both directions",
+              "If it pinches, shrink the circle"
+            ]
+          },
+          {
+            "name": "Heel-to-Toe Pump",
+            "variant": "Seated",
+            "youtubeId": "Y-1t99ICjYw",
+            "sets": 2,
+            "reps": "8–10",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Heel down, press toes into the floor",
+              "Ride up to the toes, then back to the heel",
+              "Smooth and rhythmic — feel the whole lower leg"
+            ]
+          }
+        ]
+      }
+    },
+    { "day": "Mon", "workout": null },
+    { "day": "Tue", "workout": null },
+    { "day": "Wed", "workout": null },
+    { "day": "Thu", "workout": null },
+    { "day": "Fri", "workout": null },
+    { "day": "Sat", "workout": null }
+  ]
+}

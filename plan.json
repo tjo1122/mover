@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "week": "2026-12-06",
-  "label": "Week 1 · Ankles & Foundations",
-  "author": "Q (draft) — Jill takes ownership from here",
+  "week": "2026-12-13",
+  "label": "Week 2 · Rebuild — Ankles, Holds & Light Loads",
+  "author": "Jill",
   "days": [
     {
       "day": "Sun",
       "workout": {
-        "name": "Daily Ankles",
+        "name": "Ankles & Reset",
         "focus": "Ankles, Lower Body",
-        "description": "Strengthens the front of the shin, builds lower-leg strength that supports the knees, and loosens the knees up.",
+        "description": "The routine that built this app, plus the daily deep-squat hold. Ankles first, then the habit closer on your heel wedges.",
         "exercises": [
           {
             "name": "Tibialis Raises",
@@ -27,7 +27,247 @@
           },
           {
             "name": "Knee Circles",
+            "variant": "Standing",
+            "youtubeId": "4ALeVWa584E",
+            "sets": 2,
+            "reps": "5 each direction",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Soft bend in the knees, feet stay flat",
+              "Draw slow, full circles",
+              "No rushing — control the arc"
+            ]
+          },
+          {
+            "name": "Ankle Rotations",
+            "variant": "Seated",
+            "youtubeId": "n_MCNEwdT_k",
+            "sets": 2,
+            "reps": "6 each direction",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Seated, one foot lifted, toe pointed",
+              "Rotate the full range, both directions",
+              "If it pinches, shrink the circle"
+            ]
+          },
+          {
+            "name": "Heel-to-Toe Pump",
+            "variant": "Seated",
+            "youtubeId": "Y-1t99ICjYw",
+            "sets": 2,
+            "reps": "8–10",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Heel down, press toes into the floor",
+              "Ride up to the toes, then back to the heel",
+              "Smooth and rhythmic — feel the whole lower leg"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 2,
+            "reps": "~5 min each",
+            "workSeconds": 300,
+            "restSeconds": 90,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "day": "Mon",
+      "workout": {
+        "name": "Squat Hold Day",
+        "focus": "Daily Habit",
+        "description": "No loading today — just the ankle prime and two 5-minute squat holds on the wedges. The habit day we never miss.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 1,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Ankle Rotations",
+            "variant": "Seated",
+            "youtubeId": "n_MCNEwdT_k",
+            "sets": 1,
+            "reps": "6 each direction",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Seated, one foot lifted, toe pointed",
+              "Rotate the full range, both directions",
+              "If it pinches, shrink the circle"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 2,
+            "reps": "~5 min each",
+            "workSeconds": 300,
+            "restSeconds": 90,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "day": "Tue",
+      "workout": {
+        "name": "Rebuild A — Hinge & Step",
+        "focus": "Strength",
+        "description": "Comeback day one: ankle prime, then bridges, step-ups, and light RDLs. Left leg first on the step-up — that's the side we're rebuilding. Close with the daily 5-minute hold.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 2,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Knee-Over-Toe Lunge",
+            "variant": "Dorsiflexion prime",
+            "youtubeId": "fAe_ZCxe6hY",
+            "sets": 2,
+            "reps": "8–10 each leg",
+            "workSeconds": 60,
+            "restSeconds": 30,
+            "cues": [
+              "Front heel planted, back knee hovers",
+              "Drive the knee over the toes, slowly",
+              "Feel the stretch in the front of the ankle"
+            ]
+          },
+          {
+            "name": "Glute Bridge",
             "variant": "Bodyweight",
+            "youtubeId": "wPM8icPu6H8",
+            "sets": 3,
+            "reps": "10–12",
+            "workSeconds": 50,
+            "restSeconds": 30,
+            "cues": [
+              "Heels close — knees above ankles",
+              "Drive hips up, squeeze at the top",
+              "Lower all the way, then press back up"
+            ]
+          },
+          {
+            "name": "Step-Up",
+            "variant": "16\" box",
+            "youtubeId": "WCFCdxzFBa4",
+            "sets": 2,
+            "reps": "8–10 each — left first",
+            "workSeconds": 75,
+            "restSeconds": 60,
+            "cues": [
+              "Whole foot on the box, no toe hang",
+              "Press up through the front leg only",
+              "Knee tracks over the toes — no cave"
+            ]
+          },
+          {
+            "name": "Romanian Deadlift",
+            "variant": "Light dumbbells",
+            "youtubeId": "ZEnWV4kguKc",
+            "sets": 2,
+            "reps": "8–10",
+            "workSeconds": 60,
+            "restSeconds": 75,
+            "cues": [
+              "Soft knees, push the hips back",
+              "Weight slides on the legs, back flat",
+              "Stop where the hamstrings ask — no rounding"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 2,
+            "reps": "~5 min each",
+            "workSeconds": 300,
+            "restSeconds": 90,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "day": "Wed",
+      "workout": {
+        "name": "Mobility & Habit",
+        "focus": "Active Recovery",
+        "description": "Active recovery: a 5-minute hold after the prime, then a full ankle loosen-up. Nothing loaded, nothing forced.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 2,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 2,
+            "reps": "~5 min each",
+            "workSeconds": 300,
+            "restSeconds": 90,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          },
+          {
+            "name": "Knee Circles",
+            "variant": "Standing",
             "youtubeId": "4ALeVWa584E",
             "sets": 2,
             "reps": "5 each direction",
@@ -70,11 +310,231 @@
         ]
       }
     },
-    { "day": "Mon", "workout": null },
-    { "day": "Tue", "workout": null },
-    { "day": "Wed", "workout": null },
-    { "day": "Thu", "workout": null },
-    { "day": "Fri", "workout": null },
-    { "day": "Sat", "workout": null }
+    {
+      "day": "Thu",
+      "workout": {
+        "name": "Rebuild B — Squat & Step",
+        "focus": "Strength",
+        "description": "Comeback day two: goblet squats and step-ups, ankle prime first. Light loading — form over weight this week. Close with the daily hold.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 2,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Knee-Over-Toe Lunge",
+            "variant": "Dorsiflexion prime",
+            "youtubeId": "fAe_ZCxe6hY",
+            "sets": 2,
+            "reps": "8–10 each leg",
+            "workSeconds": 60,
+            "restSeconds": 30,
+            "cues": [
+              "Front heel planted, back knee hovers",
+              "Drive the knee over the toes, slowly",
+              "Feel the stretch in the front of the ankle"
+            ]
+          },
+          {
+            "name": "Goblet Squat",
+            "variant": "35 lb kettlebell",
+            "youtubeId": "sIX71MwChNg",
+            "sets": 3,
+            "reps": "8–10",
+            "workSeconds": 60,
+            "restSeconds": 60,
+            "cues": [
+              "Kettlebell at the chest, elbows low",
+              "Sit down between the knees, heels planted",
+              "Stand tall, ribs stacked over pelvis"
+            ]
+          },
+          {
+            "name": "Step-Up",
+            "variant": "16\" box",
+            "youtubeId": "WCFCdxzFBa4",
+            "sets": 2,
+            "reps": "8–10 each — left first",
+            "workSeconds": 75,
+            "restSeconds": 60,
+            "cues": [
+              "Whole foot on the box, no toe hang",
+              "Press up through the front leg only",
+              "Knee tracks over the toes — no cave"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 2,
+            "reps": "~5 min each",
+            "workSeconds": 300,
+            "restSeconds": 90,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "day": "Fri",
+      "workout": {
+        "name": "Ankles & Habit",
+        "focus": "Ankles, Daily Habit",
+        "description": "Ankle day two: tib raises, dorsiflexion lunges, seated rotations and pumps — then a single 5-minute hold to close the week.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 2,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Knee-Over-Toe Lunge",
+            "variant": "Dorsiflexion prime",
+            "youtubeId": "fAe_ZCxe6hY",
+            "sets": 2,
+            "reps": "8–10 each leg",
+            "workSeconds": 60,
+            "restSeconds": 30,
+            "cues": [
+              "Front heel planted, back knee hovers",
+              "Drive the knee over the toes, slowly",
+              "Feel the stretch in the front of the ankle"
+            ]
+          },
+          {
+            "name": "Ankle Rotations",
+            "variant": "Seated",
+            "youtubeId": "n_MCNEwdT_k",
+            "sets": 2,
+            "reps": "6 each direction",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Seated, one foot lifted, toe pointed",
+              "Rotate the full range, both directions",
+              "If it pinches, shrink the circle"
+            ]
+          },
+          {
+            "name": "Heel-to-Toe Pump",
+            "variant": "Seated",
+            "youtubeId": "Y-1t99ICjYw",
+            "sets": 2,
+            "reps": "8–10",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Heel down, press toes into the floor",
+              "Ride up to the toes, then back to the heel",
+              "Smooth and rhythmic — feel the whole lower leg"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 1,
+            "reps": "~5 min",
+            "workSeconds": 300,
+            "restSeconds": 60,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Breathe slow — relax into the bottom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "day": "Sat",
+      "workout": {
+        "name": "Recovery & Habit",
+        "focus": "Recovery",
+        "description": "Easy day: knee circles, foot pumps, and the 3-minute floor hold. The habit never skips, even the light version.",
+        "exercises": [
+          {
+            "name": "Tibialis Raises",
+            "variant": "Wall",
+            "youtubeId": "lMFKmxKbOxE",
+            "sets": 1,
+            "reps": "10–15",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Back against the wall, feet out in front",
+              "Lift your toes as high as you can",
+              "Lower slowly — heels stay planted"
+            ]
+          },
+          {
+            "name": "Knee Circles",
+            "variant": "Standing",
+            "youtubeId": "4ALeVWa584E",
+            "sets": 2,
+            "reps": "5 each direction",
+            "workSeconds": 45,
+            "restSeconds": 45,
+            "cues": [
+              "Soft bend in the knees, feet stay flat",
+              "Draw slow, full circles",
+              "No rushing — control the arc"
+            ]
+          },
+          {
+            "name": "Heel-to-Toe Pump",
+            "variant": "Seated",
+            "youtubeId": "Y-1t99ICjYw",
+            "sets": 2,
+            "reps": "8–10",
+            "workSeconds": 45,
+            "restSeconds": 40,
+            "cues": [
+              "Heel down, press toes into the floor",
+              "Ride up to the toes, then back to the heel",
+              "Smooth and rhythmic — feel the whole lower leg"
+            ]
+          },
+          {
+            "name": "Deep Squat Hold",
+            "variant": "Heel wedges",
+            "youtubeId": "0wzrgyAurT8",
+            "sets": 1,
+            "reps": "~3 min",
+            "workSeconds": 180,
+            "restSeconds": 60,
+            "cues": [
+              "Heels on the wedges for now — toes stay flat",
+              "Sit tall: spine long, knees wide",
+              "Floor version — short, done, never missed"
+            ]
+          }
+        ]
+      }
+    }
   ]
 }
